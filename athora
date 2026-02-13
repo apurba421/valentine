@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Athora ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            text-align: center;
+            color: white;
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        .page {
+            display: none;
+            padding: 50px 20px;
+            min-height: 100vh;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            0% { transform: translateY(-50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .heart {
+            font-size: 70px;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 15px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            background: white;
+            color: #ff4e50;
+            transition: 0.3s;
+            animation: bounceButton 1s infinite alternate;
+        }
+
+        button:hover {
+            background: #ffe6f0;
+            transform: scale(1.1);
+        }
+
+        @keyframes bounceButton {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.1), transparent);
+            animation: bgMove 10s infinite linear;
+            z-index: 0;
+        }
+
+        @keyframes bgMove {
+            0% { transform: scale(1) translate(0,0); }
+            50% { transform: scale(1.05) translate(20px,20px); }
+            100% { transform: scale(1) translate(0,0); }
+        }
+
+        .page * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Typewriter sequential lines */
+        .typewriter-line {
+            display: block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: .15em solid white;
+            font-size: 22px;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 10px auto;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+    <h1>Hi Athora ❤️</h1>
+    <div class="heart">💖</div>
+    <div class="typewriter">
+        <span class="typewriter-line">From the day you came into my life, everything changed.</span>
+        <span class="typewriter-line">You made my world brighter, happier and more meaningful.</span>
+    </div>
+    <button onclick="nextPage(2)">Next 💌</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+    <h1>Why I Love You 💕</h1>
+    <div class="typewriter">
+        <span class="typewriter-line">I love your sweet smile.</span>
+        <span class="typewriter-line">I love your beautiful eyes.</span>
+        <span class="typewriter-line">I love the way you care.</span>
+        <span class="typewriter-line">I love the way you understand me.</span>
+        <span class="typewriter-line">I love your brownish hair.</span>
+    </div>
+    <button onclick="nextPage(3)">Next 🌹</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+    <h1>My Promise To You 💍</h1>
+    <div class="typewriter">
+        <span class="typewriter-line">I promise to stay beside you in every situation.</span>
+        <span class="typewriter-line">I promise to support your dreams.</span>
+        <span class="typewriter-line">I promise to make you smile even on your worst days.</span>
+        <span class="typewriter-line">I promise to love you more every single day.</span>
+    </div>
+    <button onclick="nextPage(4)">Next ✨</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="page4">
+    <h1>You Are My Everything 🌎</h1>
+    <div class="typewriter">
+        <span class="typewriter-line">You are my happiness.</span>
+        <span class="typewriter-line">You are my strength.</span>
+        <span class="typewriter-line">You are my comfort.</span>
+        <span class="typewriter-line">You are my trusted one.</span>
+        <span class="typewriter-line">Without you, doesn't feel anything well.</span>
+    </div>
+    <button onclick="nextPage(5)">Last Page ❤️</button>
+</div>
+
+<!-- Page 5 -->
+<div class="page" id="page5">
+    <h1>Happy Valentine's Day Athora 💖</h1>
+    <div class="heart">❤️</div>
+    <div class="typewriter">
+        <span class="typewriter-line">I Love You More Than Words Can Ever Explain.</span>
+        <span class="typewriter-line">Forever Yours Babe. ♾️</span>
+    </div>
+</div>
+
+<script>
+function nextPage(pageNumber) {
+    var pages = document.querySelectorAll(".page");
+    pages.forEach(function(page) {
+        page.classList.remove("active");
+    });
+    var next = document.getElementById("page" + pageNumber);
+    next.classList.add("active");
+    startTypewriter(next);
+}
+
+// Sequential typewriter animation
+function startTypewriter(page) {
+    var lines = page.querySelectorAll(".typewriter-line");
+    lines.forEach(line => {
+        line.style.opacity = 0;
+        line.style.width = '0';
+    });
+
+    let delay = 0;
+    lines.forEach(line => {
+        setTimeout(() => {
+            line.style.opacity = 1;
+            line.style.transition = 'width 2s steps(50, end)';
+            line.style.width = '100%';
+        }, delay);
+        delay += 2200; // 2.2 seconds per line
+    });
+}
+
+// Start typewriter for first page
+window.onload = () => startTypewriter(document.getElementById('page1'));
+</script>
+
+</body>
+</html>
